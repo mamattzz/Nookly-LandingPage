@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id" data-palette="warm-sand" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Nookly — Pelacak Siklus Menstruasi 100% Offline &amp; Privat</title>
+    <meta
+      name="description"
+      content="Aplikasi Android pelacak siklus menstruasi, 4 fase biologis, mood, dan gejala harian yang 100% offline, tanpa izin internet, tanpa akun, dan tanpa iklan."
+    />
+    <meta name="theme-color" content="#F7F4EE" />
+    <meta property="og:title" content="Nookly — Pelacak Siklus 100% Offline & Privat" />
+    <meta
+      property="og:description"
+      content="Catat siklus, 4 fase biologis, dan gejala harian tanpa akun, tanpa iklan, dan tanpa izin internet. Semua terenkripsi lokal di perangkatmu."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./nookly-icon.png" />
+    <link rel="icon" type="image/png" href="./nookly-icon.png" />
+    <link rel="apple-touch-icon" href="./nookly-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var savedPalette = localStorage.getItem('nookly-palette');
+          var savedMode = localStorage.getItem('nookly-mode');
+          var savedLang = localStorage.getItem('nookly-lang');
+          var palettes = ['warm-sand', 'calm-sage', 'blush-pink', 'sky-mist', 'butter-cream'];
+          var palette = palettes.indexOf(savedPalette) !== -1 ? savedPalette : 'warm-sand';
+          var mode =
+            savedMode === 'dark' || savedMode === 'light'
+              ? savedMode
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          var lang = savedLang === 'en' || savedLang === 'id' ? savedLang : 'id';
+          var root = document.documentElement;
+          root.setAttribute('data-palette', palette);
+          root.setAttribute('data-mode', mode);
+          root.setAttribute('lang', lang);
+          var bgMap = {
+            'warm-sand:light': '#F7F4EE',
+            'warm-sand:dark': '#161513',
+            'calm-sage:light': '#EAF0EA',
+            'calm-sage:dark': '#131815',
+            'blush-pink:light': '#FBF2F4',
+            'blush-pink:dark': '#1A1416',
+            'sky-mist:light': '#EFF6FA',
+            'sky-mist:dark': '#13181D',
+            'butter-cream:light': '#FCF8E8',
+            'butter-cream:dark': '#181611',
+          };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', bgMap[palette + ':' + mode] || '#F7F4EE');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

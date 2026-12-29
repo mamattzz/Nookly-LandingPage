@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F7F4EE;
+  --surface: #FDFBF7;
+  --raised: #E9E1D5;
+  --text-primary: #1F1B16;
+  --text-secondary: #5E554A;
+  --text-muted: #6B6257;
+  --hairline: rgba(31, 27, 22, 0.08);
+  --hairline-strong: rgba(31, 27, 22, 0.16);
+  --accent: #8F4834;
+  --on-accent: #FDFBF7;
+  --accent-container: #F2DDD5;
+  --on-accent-container: #6E301F;
+  --positive: #1F6B43;
+  --positive-container: #E0EFE6;
+  --on-positive-container: #195736;
+  --warning-container: #F6EAD7;
+  --on-warning-container: #66400C;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+  overflow-x: clip;
+}
+
+.font-mono-nookly {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback on pointer-down (zero layout shift) */
+.nookly-press {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nookly-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Hover only for devices with a true fine pointer (prevents sticky hover on mobile touch) */
+@media (hover: hover) and (pointer: fine) {
+  .nookly-hover-lift {
+    transition:
+      transform 200ms var(--ease-out),
+      background-color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+  .nookly-hover-lift:hover {
+    transform: translateY(-2px);
+  }
+  .nookly-hover-surface:hover {
+    background-color: var(--raised);
+  }
+  .nookly-hover-accent:hover {
+    filter: brightness(1.06);
+  }
+}
+
+/* Translucent chrome surface with safe fallback for reduced transparency */
+.nookly-chrome {
+  background-color: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.nookly-chrome-surface {
+  background-color: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* Hide native desktop scrollbar inside the interactive phone mockup */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nookly-chrome {
+    background-color: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nookly-chrome-surface {
+    background-color: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth theme surface transitions without ever using transition: all */
+.theme-surface {
+  transition:
+    background-color 240ms var(--ease-out),
+    color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nookly-press:active:not(:disabled),
+  .nookly-hover-lift:hover {
+    transform: none;
+  }
+}
