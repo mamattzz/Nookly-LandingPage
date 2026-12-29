@@ -15,14 +15,12 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import type { PetKey, PhaseKey } from '../i18n/content';
-import { MochiSvg, type MochiMood } from './MochiSvg';
+import type { PhaseKey } from '../i18n/content';
 import { NOOKLY_EASE, SPRING_CRISP, SPRING_PILL, SPRING_SHEET } from './MotionPrimitives';
 
 type PhoneTab = 'today' | 'calendar' | 'insights' | 'settings';
 
 const PHASE_KEYS: PhaseKey[] = ['menstrual', 'follicular', 'ovulation', 'luteal'];
-const PET_KEYS: PetKey[] = ['owl', 'capybara', 'cat', 'dog'];
 
 const PHASE_ICONS: Record<PhaseKey, typeof Droplets> = {
   menstrual: Droplets,
@@ -48,10 +46,6 @@ export function NooklyPhoneDemo() {
   const { content, tokens, lang } = useApp();
   const [activeTab, setActiveTab] = useState<PhoneTab>('today');
   const [activePhase, setActivePhase] = useState<PhaseKey>('luteal');
-  const [activePet, setActivePet] = useState<PetKey>('owl');
-  const [isHappy, setIsHappy] = useState(false);
-  const [whisper, setWhisper] = useState<string | null>(null);
-  const [tapCount, setTapCount] = useState(0);
 
   // Quick Check-in sheet state
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -61,12 +55,10 @@ export function NooklyPhoneDemo() {
   const [hasSavedToday, setHasSavedToday] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
 
-  const whisperTimerRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
-      if (whisperTimerRef.current) window.clearTimeout(whisperTimerRef.current);
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     };
   }, []);
@@ -74,29 +66,6 @@ export function NooklyPhoneDemo() {
   const phaseData = content.phone.phases[activePhase];
   const phaseColors = tokens.phases[activePhase];
   const PhaseIcon = PHASE_ICONS[activePhase];
-  const currentMochiMood: MochiMood = isHappy ? 'happy' : phaseData.mochiMood;
-
-  const handlePetTap = () => {
-    const pool = content.phone.petWhispers[activePet];
-    const nextWhisper = pool[tapCount % pool.length];
-    setTapCount((c) => c + 1);
-    setIsHappy(true);
-    setWhisper(nextWhisper);
-
-    if (whisperTimerRef.current) window.clearTimeout(whisperTimerRef.current);
-    whisperTimerRef.current = window.setTimeout(() => {
-      setIsHappy(false);
-      setWhisper(null);
-    }, 2200);
-  };
-
-  const handleCyclePet = () => {
-    const nextIdx = (PET_KEYS.indexOf(activePet) + 1) % PET_KEYS.length;
-    setActivePet(PET_KEYS[nextIdx]);
-    setIsHappy(true);
-    if (whisperTimerRef.current) window.clearTimeout(whisperTimerRef.current);
-    whisperTimerRef.current = window.setTimeout(() => setIsHappy(false), 1200);
-  };
 
   const handleSaveCheckIn = () => {
     setHasSavedToday(true);
@@ -168,22 +137,11 @@ export function NooklyPhoneDemo() {
                 className="space-y-3"
               >
                 {/* Header */}
-                <div className="flex items-end justify-between px-0.5">
-                  <div>
-                    <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.015em] text-[var(--text-primary)]">
-                      {content.phone.todayTitle}
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)]">{content.phone.todayDate}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCyclePet}
-                    className="nookly-press flex cursor-pointer items-center gap-1 rounded-full bg-[var(--raised)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
-                  >
-                    <span>{content.phone.petNames[activePet]}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{content.phone.switchPet}</span>
-                  </button>
+                <div className="px-0.5">
+                  <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.015em] text-[var(--text-primary)]">
+                    {content.phone.todayTitle}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)]">{content.phone.todayDate}</p>
                 </div>
 
                 {/* Main Phase Card (no nested borders — pure tonal surface elevation) */}
@@ -209,8 +167,8 @@ export function NooklyPhoneDemo() {
                     </span>
                   </div>
 
-                  {/* Phase headline + Mochi companion */}
-                  <div className="mt-4 flex items-end justify-between gap-2">
+                  {/* Phase headline + clean botanical phase emblem */}
+                  <div className="mt-4 flex items-end justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <AnimatePresence mode="wait" initial={false}>
                         <motion.div
@@ -231,38 +189,22 @@ export function NooklyPhoneDemo() {
                       </AnimatePresence>
                     </div>
 
-                    {/* Interactive tappable Mochi companion */}
-                    <div className="relative shrink-0">
-                      <AnimatePresence>
-                        {whisper && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 4, scale: 0.92 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: -4, scale: 0.94 }}
-                            transition={{ duration: 0.18, ease: NOOKLY_EASE }}
-                            style={{ transformOrigin: 'bottom center' }}
-                            className="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-full bg-[var(--raised)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] shadow-sm"
-                          >
-                            {whisper}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                      <button
-                        type="button"
-                        onClick={handlePetTap}
-                        aria-label={content.phone.petTapHint}
-                        title={content.phone.petTapHint}
-                        className="nookly-press group flex cursor-pointer flex-col items-center rounded-2xl p-1"
-                      >
-                        <MochiSvg pet={activePet} mood={currentMochiMood} size={64} />
-                        <span className="mt-0.5 text-[10px] text-[var(--text-muted)]">
-                          {content.phone.petTapHint}
-                        </span>
-                      </button>
-                    </div>
+                    <motion.div
+                      key={`emblem-${activePhase}`}
+                      initial={{ opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.22, ease: NOOKLY_EASE }}
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+                      style={{
+                        backgroundColor: phaseColors.container,
+                        color: phaseColors.content,
+                      }}
+                    >
+                      <PhaseIcon className="h-5 w-5" strokeWidth={1.65} />
+                    </motion.div>
                   </div>
 
-                  <p className="mt-3 border-t border-[var(--hairline)] pt-2.5 text-xs text-[var(--text-muted)] tnum">
+                  <p className="mt-3.5 border-t border-[var(--hairline)] pt-2.5 text-xs text-[var(--text-muted)] tnum">
                     {content.phone.cycleUsual}
                   </p>
                 </div>

@@ -130,7 +130,7 @@ export function SupportFooter() {
               <span>{content.support.footerNote}</span>
             </span>
             <span className="tnum">
-              {NOOKLY_RELEASE.version} · {NOOKLY_RELEASE.pageSizeNote}
+              {NOOKLY_RELEASE.version} · {NOOKLY_RELEASE.minAndroid}
             </span>
           </div>
         </div>

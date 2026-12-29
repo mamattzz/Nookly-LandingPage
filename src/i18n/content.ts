@@ -1,7 +1,6 @@
 export type Lang = 'id' | 'en';
 
 export type PhaseKey = 'menstrual' | 'follicular' | 'ovulation' | 'luteal';
-export type PetKey = 'owl' | 'capybara' | 'cat' | 'dog';
 
 export interface SiteContent {
   nav: {
@@ -36,8 +35,6 @@ export interface SiteContent {
     loggedButton: string;
     cycleUsual: string;
     localBadge: string;
-    petTapHint: string;
-    switchPet: string;
     tabs: {
       today: string;
       calendar: string;
@@ -54,11 +51,8 @@ export interface SiteContent {
         rangeNote: string;
         rhythmTitle: string;
         rhythmBody: string;
-        mochiMood: 'sleep' | 'idle' | 'calm';
       }
     >;
-    petNames: Record<PetKey, string>;
-    petWhispers: Record<PetKey, string[]>;
     checkIn: {
       title: string;
       subtitle: string;
@@ -213,8 +207,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       loggedButton: 'Ubah catatan hari ini',
       cycleUsual: 'Siklusmu biasanya 27–30 hari.',
       localBadge: 'Terenkripsi lokal di perangkatmu',
-      petTapHint: 'Ketuk Mochi',
-      switchPet: 'Ganti teman',
       tabs: {
         today: 'Hari Ini',
         calendar: 'Kalender',
@@ -231,7 +223,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Ritme fase menstruasi',
           rhythmBody:
             'Hormon lagi di titik paling rendah, jadi wajar kalau badan lebih gampang lelah. Kompres hangat dan pelan-pelan aja ya.',
-          mochiMood: 'sleep',
         },
         follicular: {
           pill: 'Folikuler',
@@ -242,7 +233,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Ritme fase folikuler',
           rhythmBody:
             'Setelah menstruasi selesai, hormon mulai naik pelan-pelan. Badan biasanya terasa lebih segar dan lebih mudah fokus.',
-          mochiMood: 'idle',
         },
         ovulation: {
           pill: 'Ovulasi',
@@ -253,7 +243,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Ritme perkiraan ovulasi',
           rhythmBody:
             'Energi dan mood biasanya sedang berada di puncaknya. Tetap dengar sinyal tubuhmu (perkiraan ini bukan alat kontrasepsi).',
-          mochiMood: 'idle',
         },
         luteal: {
           pill: 'Luteal akhir',
@@ -264,20 +253,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Ritme luteal akhir',
           rhythmBody:
             'Menjelang menstruasi, hormon turun cukup cepat. Wajar kalau lebih sensitif, mudah lelah, atau susah tidur — pelan-pelan aja.',
-          mochiMood: 'calm',
         },
-      },
-      petNames: {
-        owl: 'Owl',
-        capybara: 'Capybara',
-        cat: 'Cat',
-        dog: 'Dog',
-      },
-      petWhispers: {
-        owl: ['pelan-pelan aja', 'hoot pelan~', 'aku nemenin di sini'],
-        capybara: ['tarik napas pelan ya', 'santai aja hari ini', 'yuzu~'],
-        cat: ['purr~', 'istirahat dulu ya', 'pelan-pelan aja'],
-        dog: ['aku di sini nemenin', 'nggak perlu buru-buru', 'kamu hebat hari ini'],
       },
       checkIn: {
         title: 'Catat hari ini',
@@ -352,10 +328,10 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           body: 'Catat aliran termasuk Flek / Bercak (dengan 1-tap batal jika bukan haid baru), skala kram 0–5, mood, dan gejala fisik tanpa form panjang.',
         },
         {
-          id: 'mochi',
-          tag: 'Tanpa rasa bersalah',
-          title: 'Mochi Pet Companion yang cuma menemani',
-          body: 'Pilih Owl, Capybara, Cat, atau Dog. Tidak ada streak yang putus, tidak ada hewan lapar atau marah kalau kamu lupa mencatat beberapa hari.',
+          id: 'themes',
+          tag: 'Ramah migrain',
+          title: '6 tema tenang tanpa warna silau',
+          body: 'Pilih Warm Sand, Calm Sage, Blush Pink, Sky Mist, Butter Cream, atau Midnight Dark (#161513 tanpa hitam pekat) yang tetap nyaman dibaca saat mencatat jam 2 pagi.',
         },
         {
           id: 'calendar',
@@ -372,8 +348,8 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
         {
           id: 'discretion',
           tag: 'Diskresi penuh',
-          title: 'Ikon tersamar, notifikasi halus & 6 tema',
-          body: 'Ganti ikon aplikasi di homescreen, pakai pengingat tanpa kata sensitif, dan nikmati tema Midnight Dark rendah silau (#161513) saat mencatat jam 2 pagi.',
+          title: 'Ikon tersamar, notifikasi halus & anti-screenshot',
+          body: 'Ganti ikon aplikasi di homescreen, pakai pengingat tanpa kata sensitif, dan aktifkan anti-screenshot serta PIN 6 digit atau biometrik lokal.',
         },
       ],
     },
@@ -476,7 +452,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
         {
           number: '03',
           title: 'Buka Nookly & pilih gayamu',
-          body: 'Selesai terpasang, buka Nookly, pilih tema warna favorit dan Mochi companion-mu, lalu langsung mulai mencatat — tanpa daftar akun.',
+          body: 'Selesai terpasang, buka Nookly, pilih tema warna favoritmu, lalu langsung mulai mencatat — tanpa daftar akun.',
           tip: 'Kamu bisa mengaktifkan PIN 6 digit & anti-screenshot di menu Setelan.',
         },
       ],
@@ -556,8 +532,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       loggedButton: 'Edit today’s log',
       cycleUsual: 'Your cycle is usually 27–30 days.',
       localBadge: 'Encrypted locally on your device',
-      petTapHint: 'Tap Mochi',
-      switchPet: 'Switch pet',
       tabs: {
         today: 'Today',
         calendar: 'Calendar',
@@ -574,7 +548,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Menstrual phase rhythm',
           rhythmBody:
             'Hormones are at their lowest point, so feeling low-energy or sore is completely normal. Keep warm and take it slow today.',
-          mochiMood: 'sleep',
         },
         follicular: {
           pill: 'Follicular',
@@ -585,7 +558,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Follicular phase rhythm',
           rhythmBody:
             'Once your period wraps up, hormones gently rise. Energy, mood, and focus often feel a bit lighter here.',
-          mochiMood: 'idle',
         },
         ovulation: {
           pill: 'Ovulation',
@@ -596,7 +568,6 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Estimated ovulation rhythm',
           rhythmBody:
             'Energy and mood often peak in this window. Listen to your body’s cues (these estimates are not birth control).',
-          mochiMood: 'idle',
         },
         luteal: {
           pill: 'Late luteal',
@@ -607,20 +578,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           rhythmTitle: 'Late luteal rhythm',
           rhythmBody:
             'Before your period begins, hormones dip quickly. Feeling tired, sensitive, or restless is normal — go gently.',
-          mochiMood: 'calm',
         },
-      },
-      petNames: {
-        owl: 'Owl',
-        capybara: 'Capybara',
-        cat: 'Cat',
-        dog: 'Dog',
-      },
-      petWhispers: {
-        owl: ['take it slow', 'soft hoot~', 'right here with you'],
-        capybara: ['slow deep breath', 'easy pace today', 'yuzu~'],
-        cat: ['purr~', 'rest a little', 'no rush today'],
-        dog: ['staying right here', 'take your time', 'you did enough today'],
       },
       checkIn: {
         title: 'Log today',
@@ -695,10 +653,10 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           body: 'Log flow including Spotting (with 1-tap undo if it is not a new cycle), 0–5 cramp scale, mood, and physical symptoms without tedious forms.',
         },
         {
-          id: 'mochi',
-          tag: 'Guilt-free',
-          title: 'Mochi Pet Companion that simply keeps you company',
-          body: 'Pick Owl, Capybara, Cat, or Dog. Zero streaks to break, zero hunger meters, and zero guilt if you skip logging for days.',
+          id: 'themes',
+          tag: 'Low glare',
+          title: '6 calm themes built for tired eyes',
+          body: 'Choose Warm Sand, Calm Sage, Blush Pink, Sky Mist, Butter Cream, or Midnight Ink (#161513 with zero pure black glare) for comfortable 2 AM check-ins.',
         },
         {
           id: 'calendar',
@@ -715,8 +673,8 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
         {
           id: 'discretion',
           tag: 'Full discretion',
-          title: 'Disguised icon, quiet reminders & 6 calm themes',
-          body: 'Swap your launcher icon, keep notifications discreet without sensitive words, and rely on low-glare Midnight Ink (#161513) for 2 AM check-ins.',
+          title: 'Disguised icon, quiet reminders & anti-screenshot',
+          body: 'Swap your launcher icon, keep notifications free of sensitive words, and protect your logs with anti-screenshot plus a 6-digit PIN or local biometrics.',
         },
       ],
     },
@@ -819,7 +777,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
         {
           number: '03',
           title: 'Open Nookly & make it yours',
-          body: 'Once installed, launch Nookly, pick your favorite color palette and Mochi companion, and start logging — zero account required.',
+          body: 'Once installed, launch Nookly, pick your favorite color palette, and start logging — zero account required.',
           tip: 'Enable 6-digit PIN & anti-screenshot anytime in Settings.',
         },
       ],

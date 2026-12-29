@@ -1,19 +1,19 @@
-import { CalendarDays, EyeOff, HeartHandshake, PauseCircle, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { CalendarDays, EyeOff, Palette, PauseCircle, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { MochiSvg } from './MochiSvg';
+import { PALETTE_LIST } from '../theme/palettes';
 import { Reveal } from './MotionPrimitives';
 
 const FEATURE_ICONS = [
   Sparkles,
   SlidersHorizontal,
-  HeartHandshake,
+  Palette,
   CalendarDays,
   PauseCircle,
   EyeOff,
 ];
 
 export function FeaturesSection() {
-  const { content, tokens } = useApp();
+  const { content, tokens, palette, setPalette, mode } = useApp();
 
   return (
     <section id="fitur" className="scroll-mt-24 py-16 sm:py-24">
@@ -85,14 +85,28 @@ export function FeaturesSection() {
 
                   {idx === 2 && (
                     <div className="mt-5 flex items-center justify-between rounded-2xl bg-[var(--bg)] px-3.5 py-2.5 theme-surface">
-                      <div className="flex items-center gap-1">
-                        <MochiSvg pet="owl" mood="idle" size={38} />
-                        <MochiSvg pet="capybara" mood="calm" size={38} />
-                        <MochiSvg pet="cat" mood="sleep" size={38} />
-                        <MochiSvg pet="dog" mood="happy" size={38} />
+                      <div className="flex items-center gap-2">
+                        {PALETTE_LIST.map((p) => {
+                          const active = palette === p.id;
+                          return (
+                            <button
+                              key={p.id}
+                              type="button"
+                              onClick={() => setPalette(p.id)}
+                              aria-label={p.name.en}
+                              title={p.name.en}
+                              className="nookly-press h-6 w-6 cursor-pointer rounded-full border"
+                              style={{
+                                backgroundColor: p[mode].swatch,
+                                borderColor: active ? 'var(--text-primary)' : 'var(--hairline-strong)',
+                                transform: active ? 'scale(1.12)' : undefined,
+                              }}
+                            />
+                          );
+                        })}
                       </div>
-                      <span className="text-[11px] font-medium text-[var(--text-muted)]">
-                        4 companions
+                      <span className="tnum text-[11px] font-medium text-[var(--text-muted)]">
+                        WCAG AA
                       </span>
                     </div>
                   )}
