@@ -140,6 +140,36 @@ export interface SiteContent {
       body: string;
       tip: string;
     }[];
+    update: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      tabs: {
+        overwrite: string;
+        reinstall: string;
+      };
+      methods: {
+        overwrite: {
+          badge: string;
+          summary: string;
+          steps: { title: string; body: string }[];
+          note: string;
+        };
+        reinstall: {
+          badge: string;
+          summary: string;
+          steps: { title: string; body: string }[];
+          note: string;
+        };
+      };
+    };
+    whatsapp: {
+      badge: string;
+      title: string;
+      body: string;
+      cta: string;
+      privacyNote: string;
+    };
     downloadBox: {
       title: string;
       subtitle: string;
@@ -160,6 +190,7 @@ export interface SiteContent {
     title: string;
     body: string;
     trakteerCta: string;
+    whatsappCta: string;
     emailCta: string;
     copyEmail: string;
     copiedEmail: string;
@@ -177,7 +208,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
     nav: {
       features: 'Fitur',
       privacy: 'Privasi',
-      install: 'Cara instal',
+      install: 'Instal & update',
       support: 'Dukung',
       paletteLabel: 'Pilih warna tema Nookly',
       modeToDark: 'Aktifkan mode gelap',
@@ -456,6 +487,69 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           tip: 'Kamu bisa mengaktifkan PIN 6 digit & anti-screenshot di menu Setelan.',
         },
       ],
+      update: {
+        eyebrow: 'Cara update aplikasi',
+        title: 'Cara memperbarui Nookly tanpa kehilangan data',
+        subtitle:
+          'Saat versi baru dirilis, pilih salah satu dari dua cara di bawah — kamu bisa langsung menimpa aplikasi lama atau melakukan instal ulang bersih memakai file cadangan .enc.',
+        tabs: {
+          overwrite: 'Timpa langsung',
+          reinstall: 'Hapus & pulihkan .enc',
+        },
+        methods: {
+          overwrite: {
+            badge: 'Paling cepat · Disarankan',
+            summary:
+              'Cara termudah: pasang APK terbaru langsung di atas Nookly yang sudah terinstal tanpa menghapus aplikasi lama.',
+            steps: [
+              {
+                title: 'Unduh APK versi terbaru',
+                body: 'Ambil file .apk terbaru dari halaman ini atau tautan pengumuman di Saluran WhatsApp Nookly.',
+              },
+              {
+                title: 'Buka file APK lalu ketuk Update',
+                body: 'Android akan mengenali Nookly sudah terpasang dan menampilkan tombol Perbarui (Update). Ketuk tombol tersebut tanpa meng-uninstall versi lama.',
+              },
+              {
+                title: 'Selesai — seluruh catatan tetap aman',
+                body: 'Database terenkripsi lokalmu tetap utuh di tempatnya. Buka Nookly seperti biasa untuk langsung memakai versi baru.',
+              },
+            ],
+            note: 'Saran aman: biasakan simpan file cadangan .enc terlebih dulu di Setelan → Cadangan sebelum update.',
+          },
+          reinstall: {
+            badge: 'Instal bersih · Pindah HP',
+            summary:
+              'Gunakan cara ini jika Android menolak menimpa APK, kamu ingin instal ulang dari nol, atau sedang pindah ke HP baru.',
+            steps: [
+              {
+                title: 'Ekspor cadangan .enc dari Nookly lama',
+                body: 'Sebelum menghapus aplikasi, buka Setelan → Cadangan & Pemulihan → buat file cadangan terenkripsi (.enc), lalu simpan baik-baik file dan 12 kata Recovery Key (atau passphrase) kamu.',
+              },
+              {
+                title: 'Hapus (uninstall) Nookly versi lama',
+                body: 'Setelah memastikan file .enc sudah tersimpan di penyimpanan HP / folder aman, hapus aplikasi Nookly yang lama.',
+              },
+              {
+                title: 'Instal APK Nookly versi terbaru',
+                body: 'Unduh lalu pasang file .apk versi terbaru seperti langkah instalasi pertama kali.',
+              },
+              {
+                title: 'Masukkan kembali file .enc',
+                body: 'Buka Nookly baru, pilih Pulihkan cadangan (di layar awal atau Setelan), pilih file .enc tadi, lalu masukkan 12 kata Recovery Key / passphrase. Seluruh riwayat siklusmu langsung kembali.',
+              },
+            ],
+            note: 'Penting: jangan pernah menghapus Nookly lama sebelum memastikan file .enc dan 12 kata Recovery Key sudah tersimpan aman.',
+          },
+        },
+      },
+      whatsapp: {
+        badge: 'Notifikasi rilis baru',
+        title: 'Ikuti Saluran WhatsApp Nookly',
+        body: 'Karena Nookly 100% offline dan tidak punya izin internet, aplikasi tidak bisa mengirim pemberitahuan update otomatis. Ikuti Saluran WhatsApp resmi ini supaya kamu langsung tahu saat versi baru rilis.',
+        cta: 'Gabung Saluran WhatsApp',
+        privacyNote: 'Nomor HP dan profilmu di Saluran WhatsApp tidak terlihat oleh admin maupun pengikut lain.',
+      },
       downloadBox: {
         title: 'Unduhan langsung rilis terbaru',
         subtitle: 'File APK bertanda tangan resmi langsung dari repositori GitHub Nookly.',
@@ -486,6 +580,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       title: 'Dukung Nookly tetap gratis, tenang, dan tanpa iklan',
       body: 'Nookly dibangun secara independen tanpa investor dan tanpa menjual data pengguna. Kalau Nookly membantu keseharianmu, kamu bisa traktir pembuatnya di Trakteer atau kirim masukan langsung lewat email.',
       trakteerCta: 'Dukung via Trakteer',
+      whatsappCta: 'Saluran WhatsApp update',
       emailCta: 'Kirim email',
       copyEmail: 'Salin email',
       copiedEmail: 'Email tersalin',
@@ -502,7 +597,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
     nav: {
       features: 'Features',
       privacy: 'Privacy',
-      install: 'How to install',
+      install: 'Install & update',
       support: 'Support',
       paletteLabel: 'Choose Nookly color theme',
       modeToDark: 'Switch to dark mode',
@@ -781,6 +876,69 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
           tip: 'Enable 6-digit PIN & anti-screenshot anytime in Settings.',
         },
       ],
+      update: {
+        eyebrow: 'How to update',
+        title: 'Update Nookly without losing your logs',
+        subtitle:
+          'Whenever a new release arrives, pick whichever method fits you — install directly over your current app, or do a clean reinstall with your encrypted .enc backup file.',
+        tabs: {
+          overwrite: 'Install over existing',
+          reinstall: 'Reinstall with .enc',
+        },
+        methods: {
+          overwrite: {
+            badge: 'Fastest · Recommended',
+            summary:
+              'The quickest way: install the newer APK right on top of your existing Nookly app without uninstalling it first.',
+            steps: [
+              {
+                title: 'Download the latest APK',
+                body: 'Grab the newest .apk file from this page or from the release post on Nookly’s WhatsApp Channel.',
+              },
+              {
+                title: 'Open the APK and tap Update',
+                body: 'Android detects your existing Nookly installation and offers an Update button. Tap it without uninstalling the previous version.',
+              },
+              {
+                title: 'Done — your logs remain intact',
+                body: 'Your local encrypted database stays untouched on your device. Open Nookly and continue right where you left off.',
+              },
+            ],
+            note: 'Good habit: export a quick .enc backup in Settings → Backup before updating, just in case.',
+          },
+          reinstall: {
+            badge: 'Clean install · New phone',
+            summary:
+              'Use this method if Android refuses an overwrite update, you want a fresh install, or you are moving to a new phone.',
+            steps: [
+              {
+                title: 'Export an .enc backup from your old Nookly',
+                body: 'Before uninstalling, open Settings → Backup & Restore → create an encrypted backup (.enc) and keep both the file and your 12-word Recovery Key (or passphrase) safe.',
+              },
+              {
+                title: 'Uninstall the older Nookly app',
+                body: 'Once you confirm the .enc file is safely saved in your phone storage, uninstall the older Nookly app.',
+              },
+              {
+                title: 'Install the latest Nookly APK',
+                body: 'Download and install the newest .apk file just like a first-time installation.',
+              },
+              {
+                title: 'Restore your .enc backup file',
+                body: 'Open the new Nookly app, choose Restore backup (during setup or in Settings), select your .enc file, and enter your 12-word Recovery Key or passphrase. All your cycle history returns immediately.',
+              },
+            ],
+            note: 'Important: never uninstall your old Nookly app until you have verified that your .enc file and 12-word Recovery Key are safely stored.',
+          },
+        },
+      },
+      whatsapp: {
+        badge: 'Release alerts',
+        title: 'Follow the Nookly WhatsApp Channel',
+        body: 'Because Nookly is 100% offline with zero internet permission, the app cannot check for updates on its own. Follow the official WhatsApp Channel to get notified as soon as a new version drops.',
+        cta: 'Join WhatsApp Channel',
+        privacyNote: 'Your phone number and profile stay hidden from admins and other followers on WhatsApp Channels.',
+      },
       downloadBox: {
         title: 'Direct release download',
         subtitle: 'Official signed release APK hosted directly on Nookly’s GitHub repository.',
@@ -811,6 +969,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       title: 'Help keep Nookly free, calm, and ad-free',
       body: 'Nookly is built independently with no investors and no data monetization. If Nookly makes your days a little calmer, you can support its creator on Trakteer or send feedback by email.',
       trakteerCta: 'Support on Trakteer',
+      whatsappCta: 'WhatsApp update channel',
       emailCta: 'Send email',
       copyEmail: 'Copy email',
       copiedEmail: 'Email copied',

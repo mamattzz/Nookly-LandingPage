@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Coffee, Copy, ExternalLink, Mail } from 'lucide-react';
+import { Bell, Check, Coffee, Copy, ExternalLink, Mail } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { NOOKLY_RELEASE } from '../config/release';
 import { Reveal } from './MotionPrimitives';
@@ -60,6 +60,18 @@ export function SupportFooter() {
                   <Coffee className="h-[18px] w-[18px]" strokeWidth={1.8} />
                   <span>{content.support.trakteerCta}</span>
                   <ExternalLink className="h-4 w-4 opacity-80" strokeWidth={1.8} />
+                </a>
+
+                {/* WhatsApp Update Channel CTA */}
+                <a
+                  href={NOOKLY_RELEASE.whatsappChannelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nookly-press nookly-hover-surface flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-[var(--hairline-strong)] bg-[var(--bg)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] theme-surface"
+                >
+                  <Bell className="h-4 w-4 text-[var(--positive)]" strokeWidth={1.8} />
+                  <span>{content.support.whatsappCta}</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.8} />
                 </a>
 
                 {/* Email Mailto + 1-tap Copy */}
