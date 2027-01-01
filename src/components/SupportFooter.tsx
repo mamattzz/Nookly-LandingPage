@@ -7,7 +7,7 @@ import { Reveal } from './MotionPrimitives';
 
 export function SupportFooter() {
   const { content } = useApp();
-  const [emailCopied, setEmailCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -16,15 +16,15 @@ export function SupportFooter() {
     };
   }, []);
 
-  const handleCopyEmail = async () => {
+  const handleCopyEmail = async (email: string) => {
     try {
-      await navigator.clipboard.writeText(NOOKLY_RELEASE.supportEmail);
+      await navigator.clipboard.writeText(email);
     } catch {
       // ignore clipboard fallback
     }
-    setEmailCopied(true);
+    setCopiedEmail(email);
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setEmailCopied(false), 2400);
+    timerRef.current = window.setTimeout(() => setCopiedEmail(null), 2400);
   };
 
   return (
@@ -74,54 +74,69 @@ export function SupportFooter() {
                   <ExternalLink className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.8} />
                 </a>
 
-                {/* Email Mailto + 1-tap Copy */}
-                <div className="flex flex-col gap-2 sm:flex-row">
-                  <a
-                    href={`mailto:${NOOKLY_RELEASE.supportEmail}`}
-                    className="nookly-press nookly-hover-surface flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[var(--hairline-strong)] bg-[var(--bg)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] theme-surface"
-                  >
-                    <Mail className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.7} />
-                    <span>{content.support.emailCta}</span>
-                  </a>
+                {/* Developer Emails (mailto + individual 1-tap copy) */}
+                <div className="theme-surface rounded-2xl border border-[var(--hairline)] bg-[var(--bg)] p-3">
+                  <p className="px-1 text-[11px] font-medium text-[var(--text-muted)]">
+                    {content.support.emailGroupLabel}
+                  </p>
+                  <div className="mt-2 divide-y divide-[var(--hairline)]">
+                    {NOOKLY_RELEASE.supportEmails.map((email) => {
+                      const isCopied = copiedEmail === email;
+                      return (
+                        <div
+                          key={email}
+                          className="flex items-center justify-between gap-2 py-2 first:pt-1 last:pb-0.5"
+                        >
+                          <a
+                            href={`mailto:${email}`}
+                            aria-label={`${content.support.emailCta}: ${email}`}
+                            className="nookly-press flex min-w-0 items-center gap-2 rounded-lg px-1 py-1 text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent)] sm:text-[13px]"
+                          >
+                            <Mail
+                              className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]"
+                              strokeWidth={1.7}
+                            />
+                            <span className="font-mono-nookly truncate">{email}</span>
+                          </a>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="nookly-press nookly-hover-surface inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-2xl border border-[var(--hairline)] bg-[var(--bg)] px-4 py-3 text-sm font-medium text-[var(--text-secondary)] theme-surface"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {emailCopied ? (
-                        <motion.span
-                          key="copied"
-                          initial={{ opacity: 0, scale: 0.92 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.92 }}
-                          transition={{ duration: 0.14 }}
-                          className="inline-flex items-center gap-1.5 text-[var(--positive)]"
-                        >
-                          <Check className="h-4 w-4" strokeWidth={2.2} />
-                          <span>{content.support.copiedEmail}</span>
-                        </motion.span>
-                      ) : (
-                        <motion.span
-                          key="copy"
-                          initial={{ opacity: 0, scale: 0.92 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.92 }}
-                          transition={{ duration: 0.14 }}
-                          className="inline-flex items-center gap-1.5"
-                        >
-                          <Copy className="h-4 w-4" strokeWidth={1.7} />
-                          <span>{content.support.copyEmail}</span>
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyEmail(email)}
+                            className="nookly-press nookly-hover-surface inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-[var(--hairline)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] theme-surface"
+                          >
+                            <AnimatePresence mode="wait" initial={false}>
+                              {isCopied ? (
+                                <motion.span
+                                  key="copied"
+                                  initial={{ opacity: 0, scale: 0.92 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  exit={{ opacity: 0, scale: 0.92 }}
+                                  transition={{ duration: 0.14 }}
+                                  className="inline-flex items-center gap-1 text-[var(--positive)]"
+                                >
+                                  <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
+                                  <span>{content.support.copiedEmail}</span>
+                                </motion.span>
+                              ) : (
+                                <motion.span
+                                  key="copy"
+                                  initial={{ opacity: 0, scale: 0.92 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  exit={{ opacity: 0, scale: 0.92 }}
+                                  transition={{ duration: 0.14 }}
+                                  className="inline-flex items-center gap-1"
+                                >
+                                  <Copy className="h-3.5 w-3.5" strokeWidth={1.7} />
+                                  <span>{content.support.copyEmail}</span>
+                                </motion.span>
+                              )}
+                            </AnimatePresence>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-
-                <p className="font-mono-nookly text-center text-xs text-[var(--text-muted)] sm:text-left">
-                  {NOOKLY_RELEASE.supportEmail}
-                </p>
               </div>
             </div>
           </div>

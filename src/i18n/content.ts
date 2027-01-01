@@ -191,6 +191,7 @@ export interface SiteContent {
     body: string;
     trakteerCta: string;
     whatsappCta: string;
+    emailGroupLabel: string;
     emailCta: string;
     copyEmail: string;
     copiedEmail: string;
@@ -581,9 +582,10 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       body: 'Nookly dibangun secara independen tanpa investor dan tanpa menjual data pengguna. Kalau Nookly membantu keseharianmu, kamu bisa traktir pembuatnya di Trakteer atau kirim masukan langsung lewat email.',
       trakteerCta: 'Dukung via Trakteer',
       whatsappCta: 'Saluran WhatsApp update',
+      emailGroupLabel: 'Email developer',
       emailCta: 'Kirim email',
-      copyEmail: 'Salin email',
-      copiedEmail: 'Email tersalin',
+      copyEmail: 'Salin',
+      copiedEmail: 'Tersalin',
       disclaimer:
         'Catatan penting: Perkiraan fase siklus dan masa subur di Nookly dihitung langsung dari riwayat catatanmu sendiri — bukan alat kontrasepsi atau pengganti diagnosis medis.',
       footerNote: 'Nookly untuk Android · 100% lokal & tanpa izin internet',
@@ -970,9 +972,10 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       body: 'Nookly is built independently with no investors and no data monetization. If Nookly makes your days a little calmer, you can support its creator on Trakteer or send feedback by email.',
       trakteerCta: 'Support on Trakteer',
       whatsappCta: 'WhatsApp update channel',
+      emailGroupLabel: 'Developer emails',
       emailCta: 'Send email',
-      copyEmail: 'Copy email',
-      copiedEmail: 'Email copied',
+      copyEmail: 'Copy',
+      copiedEmail: 'Copied',
       disclaimer:
         'Important note: Cycle phase and fertile window estimates in Nookly are calculated locally from your own logged history — not a contraceptive method or medical diagnosis.',
       footerNote: 'Nookly for Android · 100% local & zero internet permission',

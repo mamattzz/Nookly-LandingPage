@@ -12,4 +12,5 @@ export const NOOKLY_RELEASE = {
   trakteerUrl: 'https://trakteer.id/memetts77',
   whatsappChannelUrl: 'https://whatsapp.com/channel/0029VbER9xX3GJOqGVXC6N0H',
   supportEmail: 'matthewnbh707@gmail.com',
+  supportEmails: ['matthewnbh707@gmail.com', 'atskyl08@gmail.com'],
 } as const;
